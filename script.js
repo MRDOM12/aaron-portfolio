@@ -43,12 +43,11 @@
   if (!el) return;
 
   const phrases = [
-    'Aspiring DevOps Engineer',
-    'Cloud & Automation Enthusiast',
-    'AI + Embedded Systems Builder',
-    'CI/CD Pipeline Architect',
-    'Docker & Kubernetes Learner',
-    'Python & Linux Advocate',
+    'Cloud & DevOps Engineer',
+    'CI/CD with Jenkins',
+    'GitOps with Argo CD',
+    'AWS infrastructure as code',
+    'Monitoring with Grafana',
   ];
 
   let phraseIndex = 0;
@@ -106,11 +105,12 @@
 
   const profileData = [
     { key: 'name',       val: '"Aaron S Binu"' },
-    { key: 'role',       val: '"DevOps Engineer (Aspiring)"' },
-    { key: 'location',   val: '"India"' },
+    { key: 'role',       val: '"Cloud & DevOps Engineer"' },
+    { key: 'location',   val: '"Kerala, India"' },
     { key: 'cloud',      val: '["AWS", "Azure", "GCP"]' },
     { key: 'containers', val: '["Docker", "Kubernetes"]' },
-    { key: 'cicd',       val: '["GitHub Actions", "Jenkins"]' },
+    { key: 'cicd',       val: '["Jenkins", "Argo CD"]' },
+    { key: 'monitoring', val: '["Prometheus", "Grafana"]' },
     { key: 'iac',        val: '["Terraform", "Ansible"]' },
     { key: 'scripting',  val: '["Python", "Bash", "Linux"]' },
     { key: 'status',     val: '"open_to_opportunities"' },

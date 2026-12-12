@@ -247,6 +247,7 @@ body {
 }
 
 .hero-container { position: relative; z-index: 1; }
+.hero-container > .row { padding: 105px 0 100px; }
 
 /* Status badge */
 .hero-status-badge {
@@ -583,21 +584,112 @@ body {
 }
 .project-card:hover::after { opacity: 1; }
 
-/* Featured badge */
-.project-featured {
-  border: 1.5px solid rgba(0,128,128,0.2);
+/* Cloud and DevOps projects */
+.devops-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
 }
-.project-featured-badge {
-  position: absolute;
-  top: 20px; right: 20px;
-  background: var(--teal);
-  color: #fff;
+.devops-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 2.4vw, 36px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+.project-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #006e6e;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.project-heading .bi {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--neo-in);
+  font-size: 1.35rem;
+}
+.project-heading time {
+  margin-left: auto;
+  color: #525c70;
+  font-weight: 400;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.devops-card .project-title { text-wrap: balance; letter-spacing: -0.035em; }
+.devops-card .project-desc { color: #525c70; margin-bottom: 22px; }
+.devops-card code { color: #006e6e; font-family: var(--font-mono); }
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+  padding: 0;
+  margin: auto 0 22px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
+  font-weight: 500;
+}
+.project-stack li {
+  color: #404b61;
+  background: #e5eaf0;
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+.project-links {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+.project-links .neo-btn-outline { min-height: 44px; color: #006e6e !important; }
+.project-links .neo-btn-outline:hover { color: #fff !important; }
+.project-evidence {
+  color: #006e6e;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 7px;
+  font-size: 0.85rem;
   font-weight: 600;
-  padding: 5px 14px;
-  border-radius: 50px;
-  box-shadow: 0 4px 12px rgba(0,128,128,0.3);
+  text-decoration: none;
+}
+.project-evidence:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.project-evidence i { font-size: 0.75rem; }
+a[href^="https://github.com/"]:focus-visible, .academic-projects summary:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 4px;
+}
+.academic-projects { margin-top: 36px; }
+.academic-projects summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 24px;
+  border-radius: 15px;
+  box-shadow: var(--neo-out);
+  font-weight: 700;
+  list-style: none;
+}
+.academic-projects summary::-webkit-details-marker { display: none; }
+.academic-projects summary span { color: #525c70; font-size: 0.85rem; font-weight: 400; }
+.academic-projects summary i { color: var(--teal); font-size: 1.2rem; }
+.academic-projects summary i:last-child { margin-left: auto; font-size: 0.9rem; }
+.academic-projects[open] summary i:last-child { transform: rotate(180deg); }
+.academic-projects[open] summary, .academic-projects summary:hover { box-shadow: var(--neo-in); }
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .project-links { column-gap: 14px; }
+  .project-links .neo-btn-outline { padding-inline: 12px; }
 }
 
 .project-number {
@@ -910,6 +1002,7 @@ body {
 
 /* ─── RESPONSIVE ─────────────────────────────────────────── */
 @media (max-width: 991px) {
+  .devops-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .hero-visual-col { margin-top: 40px; }
   .hero-terminal-card { max-width: 360px; }
   .project-card { padding: 28px; }
@@ -917,6 +1010,7 @@ body {
 }
 
 @media (max-width: 767px) {
+  .hero-status-badge { display: flex; width: fit-content; max-width: 100%; }
   .hero-stats { justify-content: center; }
   .hero-cta    { justify-content: center; }
   .hero-title  { text-align: center; }
@@ -929,11 +1023,23 @@ body {
   .arch-row    { justify-content: center; }
   .model-bar-item { grid-template-columns: 90px 1fr 36px; }
   .edu-card    { flex-direction: column; }
+  .academic-projects summary span { display: none; }
+  .devops-card .project-title { font-size: 1.35rem; }
+  .project-heading { gap: 10px; font-size: 0.75rem; }
 }
 
 @media (max-width: 480px) {
   .hero-terminal-card { max-width: 100%; }
-  .project-featured-badge { top: 12px; right: 12px; font-size: 0.65rem; padding: 4px 10px; }
+  .hero-stats { gap: 10px !important; }
+  .hero-stats .stat-chip { flex: 1; padding: 10px 5px; }
+  .stat-label { font-size: 0.63rem; text-align: center; }
+  .hero-cta a { padding-inline: 14px !important; }
+  .hero-status-badge { font-size: 0.7rem; padding-inline: 12px; }
+  .project-heading .bi { width: 36px; height: 36px; font-size: 1.1rem; }
+  .project-heading time { font-size: 0.68rem; }
+  .project-links { flex-direction: column; align-items: stretch; gap: 4px; }
+  .project-links a { justify-content: center; }
+  .academic-projects summary { gap: 10px; padding: 14px; }
   .project-number { font-size: 2.5rem; }
 }
 
