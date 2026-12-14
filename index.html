@@ -770,24 +770,28 @@
         <!-- Contact form -->
         <div class="col-lg-7">
           <div class="neo-card">
-            <h4 class="font-mono teal mb-4 small">$ send_message --to aaron</h4>
-            <form id="contactForm" novalidate>
+            <h4 class="font-mono teal mb-2 small">$ compose_email --to aaron</h4>
+            <noscript>
+              <p>Email me at <a href="mailto:aaronsbinumattom@gmail.com">aaronsbinumattom@gmail.com</a>.</p>
+            </noscript>
+            <form id="contactForm" aria-describedby="draftHint" hidden>
+              <p class="draft-hint mb-3" id="draftHint">Review the draft in your email app, then press Send there.</p>
               <div class="row g-3">
                 <div class="col-md-6">
                   <div class="neo-form-group">
                     <label class="neo-label" for="contactName">Name</label>
-                    <input type="text" class="neo-input" id="contactName" placeholder="John Doe" required />
+                    <input type="text" class="neo-input" id="contactName" autocomplete="name" placeholder="John Doe" required />
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="neo-form-group">
                     <label class="neo-label" for="contactEmail">Email</label>
-                    <input type="email" class="neo-input" id="contactEmail" placeholder="john@example.com" required />
+                    <input type="email" class="neo-input" id="contactEmail" autocomplete="email" placeholder="john@example.com" required />
                   </div>
                 </div>
                 <div class="col-12">
                   <div class="neo-form-group">
-                    <label class="neo-label" for="contactSubject">Subject</label>
+                    <label class="neo-label" for="contactSubject">Subject (optional)</label>
                     <input type="text" class="neo-input" id="contactSubject" placeholder="Let's work together!" />
                   </div>
                 </div>
@@ -798,17 +802,20 @@
                   </div>
                 </div>
                 <div class="col-12">
-                  <button type="submit" class="neo-btn-primary w-100 py-3" id="contactSubmit">
-                    <i class="bi bi-send-fill me-2"></i>
-                    <span id="submitText">Send Message</span>
+                  <button type="submit" class="neo-btn-primary w-100 justify-content-center py-3" id="contactSubmit">
+                    <i class="bi bi-envelope-open me-2" aria-hidden="true"></i>
+                    Open email draft
                   </button>
                 </div>
               </div>
+              <div role="status" aria-live="polite">
+                <details class="draft-fallback mt-3" id="draftFallback" hidden>
+                  <summary>Email app didn't open? Copy your draft</summary>
+                  <label class="neo-label mt-2 mb-1" for="draftText">Copy these details into a new email</label>
+                  <textarea class="neo-input" id="draftText" rows="7" readonly></textarea>
+                </details>
+              </div>
             </form>
-            <div id="formSuccess" class="form-success-msg d-none mt-3">
-              <i class="bi bi-check-circle-fill teal me-2"></i>
-              <span class="font-mono">Message queued successfully. I'll respond soon!</span>
-            </div>
           </div>
         </div>
       </div>

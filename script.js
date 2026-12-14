@@ -217,52 +217,53 @@
 
 /* ─── 6. CONTACT FORM ─────────────────────────────────────── */
 (function initContactForm() {
-  const form    = document.getElementById('contactForm');
-  const success = document.getElementById('formSuccess');
-  const btnText = document.getElementById('submitText');
-  const btn     = document.getElementById('contactSubmit');
+  const form = document.getElementById('contactForm');
+  const recipient = document.getElementById('email-link')?.getAttribute('href');
+  if (!form || !recipient?.startsWith('mailto:')) return;
 
-  if (!form) return;
+  const name = document.getElementById('contactName');
+  const email = document.getElementById('contactEmail');
+  const subject = document.getElementById('contactSubject');
+  const message = document.getElementById('contactMessage');
+  const fallback = document.getElementById('draftFallback');
+  const draftText = document.getElementById('draftText');
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    const name    = document.getElementById('contactName').value.trim();
-    const email   = document.getElementById('contactEmail').value.trim();
-    const message = document.getElementById('contactMessage').value.trim();
-
-    if (!name || !email || !message) {
-      // Shake invalid fields
-      [document.getElementById('contactName'),
-       document.getElementById('contactEmail'),
-       document.getElementById('contactMessage')].forEach(field => {
-        if (!field.value.trim()) shakeElement(field);
-      });
-      return;
-    }
-
-    // Simulate send
-    btn.disabled = true;
-    btnText.textContent = 'Sending...';
-    btn.style.opacity = '0.7';
-
-    setTimeout(() => {
-      btn.disabled = false;
-      btnText.textContent = 'Send Message';
-      btn.style.opacity = '1';
-      form.reset();
-      success.classList.remove('d-none');
-      setTimeout(() => success.classList.add('d-none'), 5000);
-    }, 1800);
+  form.addEventListener('input', event => {
+    event.target.setCustomValidity('');
+    fallback.hidden = true;
+    fallback.open = false;
+    draftText.value = '';
   });
 
-  function shakeElement(el) {
-    el.style.animation = 'none';
-    el.style.boxShadow = 'var(--neo-in), 0 0 0 2px rgba(224,90,71,0.35)';
-    setTimeout(() => {
-      el.style.boxShadow = '';
-    }, 1500);
-  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+
+    for (const field of [name, message]) {
+      if (!field.value.trim()) {
+        field.setCustomValidity(field === name ? 'Enter your name.' : 'Enter a message.');
+        field.reportValidity();
+        return;
+      }
+    }
+
+    // Keep the recipient fixed and put visitor contact details in the body.
+    const title = subject.value.trim() || `Portfolio enquiry from ${name.value.trim()}`;
+    const body = [
+      message.value.trim().replace(/\r?\n/g, '\r\n'),
+      '',
+      name.value.trim(),
+      email.value.trim(),
+    ].join('\r\n');
+
+    // Browsers cannot confirm that a mail app opened. Preserve the form and
+    // provide a plain-text fallback for visitors who use webmail.
+    draftText.value = `To: ${recipient.slice(7)}\nSubject: ${title}\n\n${body}`;
+    fallback.hidden = false;
+    window.location.href = `${recipient}?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+  });
+
+  draftText.addEventListener('focus', () => draftText.select());
+  form.hidden = false;
 })();
 
 

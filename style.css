@@ -931,16 +931,13 @@ a[href^="https://github.com/"]:focus-visible, .academic-projects summary:focus-v
 }
 .neo-textarea { min-height: 130px; }
 
-/* Form success */
-.form-success-msg {
-  display: flex;
-  align-items: center;
-  padding: 14px 18px;
-  border-radius: 12px;
-  background: var(--bg);
-  box-shadow: var(--neo-in);
-  color: var(--text-muted);
-  font-size: 0.85rem;
+/* Email draft and manual copy fallback */
+.draft-hint, .draft-fallback { font-size: 0.88rem; color: #525c70; }
+.draft-fallback summary { color: #006e6e; font-weight: 600; cursor: pointer; }
+.draft-fallback textarea { resize: vertical; line-height: 1.5; }
+#contactSubmit:focus-visible, .draft-fallback summary:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 4px;
 }
 
 /* ─── FOOTER ─────────────────────────────────────────────── */
